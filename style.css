@@ -1,0 +1,132 @@
+    :root {
+            --color-navy: #0A1931; /* الكحلي - الخلفية الأساسية الداكنة */
+            --color-neon-violet: #B200ED; /* البنفسجي النيون - التمييز/الأكشن */
+            --color-white: #FFFFFF; /* الأبيض - النص/الخلفية الفاتحة */
+            --color-light-gray: #E8E8E8; /* الرمادي الفاتح - الثانوي */
+        }
+
+        /* 1. الخلفية الأساسية (الكحلي بدلاً من bg-dark) */
+        /* إعادة تعريف فئة bg-dark وnavbar-dark لتصبح كحلية */
+        .bg-dark, .navbar-dark.bg-dark, #main-footer, .dropdown-menu {
+            background-color: var(--color-navy) !important;
+            border-color: var(--color-navy) !important;
+        }
+
+        /* 2. اللون الأبيض للنصوص فوق الخلفية الداكنة */
+        .navbar-dark .navbar-nav .nav-link,
+        .navbar-dark .navbar-brand,
+        .dropdown-item,
+        .text-white,
+        .text-light {
+            color: var(--color-white) !important;
+        }
+        
+        /* 3. لون التمييز النيون (الـ Accent) - مكان الأصفر/البرتقالي */
+        
+        /* إعادة تعريف فئة text-warning للعلامة التجارية لتبدو نيون بنفسجي */
+        .navbar-brand.text-warning, .text-warning {
+            color: var(--color-neon-violet) !important;
+            /* إضافة تأثير التوهج للنيون */
+            text-shadow: 0 0 3px var(--color-neon-violet), 0 0 8px rgba(178, 0, 237, 0.7);
+        }
+
+        /* إعادة تعريف فئة btn-warning لزر السلة ليكون نيون بنفسجي */
+        .btn-warning {
+            background-color: var(--color-neon-violet) !important;
+            border-color: var(--color-neon-violet) !important;
+            color: var(--color-white) !important;
+            transition: all 0.2s ease-in-out;
+            /* توهج خفيف للأزرار */
+            box-shadow: 0 0 5px rgba(178, 0, 237, 0.5);
+        }
+        .btn-warning:hover {
+            box-shadow: 0 0 10px rgba(178, 0, 237, 0.8), 0 0 20px rgba(178, 0, 237, 0.4);
+            filter: brightness(1.2);
+        }
+
+        /* إعادة تعريف فئة bg-danger للشارة (Badge) لتبدو نيون بنفسجي */
+        .bg-danger {
+            background-color: var(--color-neon-violet) !important;
+            box-shadow: 0 0 5px var(--color-neon-violet);
+        }
+
+        /* تعديل ألوان زر تسجيل الدخول (btn-outline-light) ليتناسب مع النيون */
+        .btn-outline-light {
+            color: var(--color-neon-violet) !important;
+            border-color: var(--color-neon-violet) !important;
+        }
+        .btn-outline-light:hover {
+            background-color: var(--color-neon-violet) !important;
+            color: var(--color-navy) !important; /* لون النص الداكن عند التحويم */
+        }
+
+        /* لون الروابط النشطة في القائمة */
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: var(--color-neon-violet) !important;
+            border-bottom: 2px solid var(--color-neon-violet);
+        }
+        
+        /* لون خلفية قائمة الفئات في الهيدر (Dropdown) */
+        .dropdown-item:hover {
+            background-color: rgba(178, 0, 237, 0.2) !important;
+            color: var(--color-neon-violet) !important;
+        }
+        .dropdown-item.active, .dropdown-item:active {
+            color: var(--color-neon-violet) !important;
+            background-color: rgba(178, 0, 237, 0.3) !important;
+        }
+        
+        /* إعادة تعريف فئة bg-light لخلفية الفلتر (الرمادي الفاتح) */
+        .bg-light {
+             background-color: var(--color-light-gray) !important;
+        }
+        
+        /* تعديل الروابط في الفوتر (لتظهر بالرمادي الفاتح وتتحول للنيون عند التحويم) */
+        #main-footer .text-white a {
+            color: var(--color-light-gray) !important;
+        }
+        #main-footer .text-white a:hover {
+            color: var(--color-neon-violet) !important;
+        }
+
+        /* العناوين في الفوتر (للون النيون) - تم استبدال text-warning / text-light بلون النيون */
+        #main-footer h5 {
+            color: var(--color-neon-violet) !important;
+        }
+        
+        /* تلوين أيقونات الدفع بلون النيون مباشرة */
+        .payment-icons {
+            color: var(--color-neon-violet);
+        }
+        
+        /* تنسيق بطاقة المنتج لتناسب تصميم النيون والكحلي */
+        .product-card {
+            border: 1px solid var(--color-light-gray);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .product-card:hover {
+            box-shadow: 0 6px 20px rgba(178, 0, 237, 0.25);
+            transform: translateY(-3px);
+            border-color: var(--color-neon-violet);
+        }
+        .card-title {
+            color: var(--color-navy);
+        }
+        .card-text {
+            color: #6c757d;
+        }
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-neon-violet); /* تمييز السعر بالنيون */
+            text-shadow: 0 0 2px rgba(178, 0, 237, 0.5);
+        }
+        .category-badge {
+            background-color: var(--color-navy);
+            color: var(--color-white);
+            border: 1px solid var(--color-neon-violet);
+            box-shadow: 0 0 5px rgba(178, 0, 237, 0.5);
+        }
